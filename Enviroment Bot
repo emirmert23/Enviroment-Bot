@@ -1,0 +1,61 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'{bot.user} olarak giriş yaptık!')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Merhaba! Ben {bot.user}, çevre kirliliğini azaltma sohbet botuyum!')
+
+@bot.command()
+async def çevre_nedir(ctx):
+    await ctx.send(f'🌍 Çevre, insanların ve diğer canlıların yaşadığı doğal ortamdır {bot.user}')
+
+@bot.command()
+async def çevreyi_nasıl_koruruz(ctx):
+    await ctx.send(f'♻️ Çevreyi yerlere çöp atmayarak, geri dönüşüm yaparak ve doğayı kirletmeyerek koruyabiliriz {bot.user}')
+
+@bot.command()
+async def çevreyi_kirletirsek_neler_olur(ctx):
+    await ctx.send(f'⚠️ Çevreyi kirletirsek doğadaki birçok canlının yaşamını tehlikeye atmış oluruz {bot.user}')
+
+@bot.command()
+async def çevreyi_kirletirsek_neler_olur_sorusuna_örnek_nelerdir(ctx):
+    await ctx.send(f'🕊️ Örneğin doğaya atılan sakızlar kuşların gagasına yapışarak su içmelerini engelleyebilir {bot.user}')
+
+@bot.command()
+async def kötü_durumda_olan_bir_çevre_kirliliğini_nasıl_düzeltebiliriz(ctx):
+    await ctx.send(f'🧹 Çöpleri toplayarak çevredeki kirliliği azaltabiliriz. Ancak egzoz gazı gibi havaya karışan sorunları düzeltemeyiz {bot.user}')
+
+@bot.command()
+async def geri_dönüşüm_nedir(ctx):
+    await ctx.send(f'♻️ Geri dönüşüm, atıkların tekrar işlenerek yeni ürünler haline getirilmesidir {bot.user}')
+
+@bot.command()
+async def ormanların_önemi(ctx):
+    await ctx.send(f'🌲 Ormanlar oksijen üretir, iklimi dengeler ve birçok canlıya yaşam alanı sağlar {bot.user}')
+
+@bot.command()
+async def suyu_neden_tasarruflu_kullanmalıyız(ctx):
+    await ctx.send(f'💧 Su sınırlı bir kaynaktır. Tasarruflu kullanmazsak gelecekte susuzluk sorunları yaşayabiliriz {bot.user}')
+
+@bot.command()
+async def plastik_zararları(ctx):
+    await ctx.send(f'🛑 Plastik doğada çok geç çözünür, deniz canlılarına ve toprağa büyük zarar verir {bot.user}')
+
+@bot.command()
+async def hava_kirliliği_neden_önemlidir(ctx):
+    await ctx.send(f'🌫️ Hava kirliliği insan sağlığını bozar, solunum hastalıklarına yol açar ve iklimi olumsuz etkiler {bot.user}')
+
+@bot.command()
+async def heh(ctx, count_heh: int = 5):
+    await ctx.send("he" * count_heh)
+
+bot.run("GİZLİ TOKEN BURAYA")
